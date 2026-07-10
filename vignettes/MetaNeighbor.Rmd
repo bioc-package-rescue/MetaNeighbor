@@ -3,7 +3,7 @@ title: "MetaNeighbor : a method to rapidly assess cell type identity using both 
 author: "Megan Crow, Stephan Fischer, Sara Ballouz, Manthan Shah, Jesse Gillis"
 date: '`r Sys.Date()`'
 output:
-  pdf_document:
+  rmarkdown::html_vignette:
     fig_caption: yes
     number_sections: yes
     toc: yes
