@@ -19,7 +19,9 @@
 makeClusterGraph <- function(best_hits, low_threshold = 0, high_threshold = 1) {
     filtered_hits <- best_hits
     filtered_hits[is.na(filtered_hits)] <- 0
-    filtered_hits[best_hits>high_threshold | best_hits < low_threshold] <- 0
+    is_outside <- !is.na(best_hits) & (best_hits > high_threshold | best_hits < low_threshold)
+    filtered_hits[is_outside] <- 0
+    filtered_hits[is.na(filtered_hits)] <- 0
     result <- igraph::graph_from_adjacency_matrix(t(filtered_hits), weighted = TRUE)
     result <- igraph::simplify(result, remove.loops = TRUE)
     return(result)

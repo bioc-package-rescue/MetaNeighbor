@@ -38,10 +38,12 @@ extractMetaClusters <- function(best_hits, threshold = 0) {
 # top hits.
 make_graph <- function(best_hits, threshold = 0) {
   adj <- 0*best_hits
+  adj[is.na(adj)] <- 0
   # keep hits above threshold
-  adj[best_hits > threshold] <- 1
+  adj[!is.na(best_hits) & best_hits > threshold] <- 1
   # keep only reciprocal hits
   adj <- adj * t(adj)
+  adj[is.na(adj)] <- 0
   igraph::graph_from_adjacency_matrix(adj)
 }
 
