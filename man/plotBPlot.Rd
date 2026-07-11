@@ -15,6 +15,7 @@ Variable Genes (HVGs). The names must correspond to cell types from nv_mat.
 If specified, the HVG score is  highlighted in red.}
 
 \item{cex}{Size factor for row and column labels.}
+}
 \value{
 A bean plot.
 }

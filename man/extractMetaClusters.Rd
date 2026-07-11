@@ -25,3 +25,9 @@ Note that meta-clusters are *not* cliques, but connected components, e.g.,
 if 1<->2 and 1<->3 are reciprocal top hits, {1, 2, 3} is a meta-cluster,
 independently from the relationship between 2 and 3.
 }
+\examples{
+best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+extractMetaClusters(best_hits, threshold = 0.5)
+
+}

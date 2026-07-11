@@ -10,6 +10,9 @@
 #' @return Character vector containing cluster names in the format
 #'  study_id|cell_type.
 #'
+#' @examples
+#' makeClusterName("study_1", "neuron")
+#'
 #' @export
 makeClusterName <- function(study_id, cell_type) {
   if (length(study_id) != length(cell_type)) {
@@ -28,6 +31,9 @@ makeClusterName <- function(study_id, cell_type) {
 #'
 #' @return Character vector with replaced special characters.
 #'
+#' @examples
+#' standardizeLabel("neuron|mature")
+#'
 #' @export
 standardizeLabel <- function(labels, replace = "|", with = ".") {
   return(gsub(replace, with, labels, fixed = TRUE))
@@ -40,6 +46,9 @@ standardizeLabel <- function(labels, replace = "|", with = ".") {
 #'
 #' @return Character vector containing all study ids.
 #'
+#' @examples
+#' getStudyId("study_1|neuron")
+#'
 #' @export
 getStudyId <- function(cluster_name) {
   return(sapply(strsplit(cluster_name, "|", fixed = TRUE), "[", 1))
@@ -51,6 +60,9 @@ getStudyId <- function(cluster_name) {
 #' format study_id|cell_type.
 #'
 #' @return Character vector containing all cell type names.
+#'
+#' @examples
+#' getCellType("study_1|neuron")
 #'
 #' @export
 getCellType <- function(cluster_name) {

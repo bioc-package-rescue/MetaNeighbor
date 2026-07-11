@@ -33,6 +33,7 @@ all nodes have medium size.}
 
 \item{study_cols}{Named vector where values are RGB colors and names are
 unique study identifiers. If NULL, a default color palette is used.}
+}
 \value{
 A cluster graph plot.
 }
@@ -44,4 +45,13 @@ test cluster. A black bidirectional edge indicates that two clusters are
 reciprocal top matches.
 Node radius reflects cluster size (small: up to 10 cells,
 medium: up to 100 cells, large: all other clusters).
+}
+\examples{
+\donttest{
+best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+g <- makeClusterGraph(best_hits, low_threshold = 0.5)
+plotClusterGraph(g)
+}
+
 }

@@ -49,8 +49,14 @@ plotHeatmap <- function(aurocs, cex = 1, margins = c(8, 8), ...) {
 #' @return A ggplot object.
 #'
 #' @seealso \code{\link{plotHeatmap}}
-#' @export
 #'
+#' @examples
+#' aurocs <- matrix(runif(9), 3, 3)
+#' aurocs <- (aurocs + t(aurocs)) / 2
+#' rownames(aurocs) <- colnames(aurocs) <- paste0("study_", 1:3, "|cell_type")
+#' ggPlotHeatmap(aurocs)
+#'
+#' @export
 ggPlotHeatmap <- function(aurocs, label_size = 10) {
     ct_order <- labels(stats::as.dendrogram(orderCellTypes(aurocs)))
     `%>%` <- dplyr::`%>%`
@@ -77,8 +83,12 @@ ggPlotHeatmap <- function(aurocs, label_size = 10) {
 #' @param na_value Replace NA values with this value (default is 0).
 #' @return A hierarchical clustering object as returned by stats::hclust.
 #'
-#' @export
+#' @examples
+#' M <- matrix(runif(9), 3, 3)
+#' rownames(M) <- colnames(M) <- paste0("study_", 1:3, "|cell_type")
+#' orderCellTypes(M)
 #'
+#' @export
 orderCellTypes <- function(M, na_value = 0) {
     M <- (M + t(M))/2
     M[is.na(M)] <- na_value
@@ -258,6 +268,13 @@ plotUpset = function(metaclusters, min_recurrence = 2,
 #' @param average_expressing_only Whether average expression should be computed
 #' based only on expressing cells (Seurat default) or taking into account zeros.
 #' @return a ggplot object.
+#'
+#' @examples
+#' data("mn_data")
+#' plotDotPlot(dat = mn_data,
+#'             experiment_labels = mn_data$study_id,
+#'             celltype_labels = mn_data$cell_type,
+#'             gene_set = rownames(mn_data)[1:5])
 #'
 #' @export
 plotDotPlot = function(dat, experiment_labels, celltype_labels, gene_set, i = 1,

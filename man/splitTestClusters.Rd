@@ -23,6 +23,13 @@ standard tree cutting algorithm to obtain groups of similar clusters.
 Note that the cluster hierarchy does *not* correspond to the row ordering of
 plotHeatmapPretrained function, which uses a different heuristic.
 }
+\examples{
+mn_scores <- matrix(runif(12), 3, 4)
+rownames(mn_scores) <- paste0("test_study|cell_type_", 1:3)
+colnames(mn_scores) <- paste0("train_study|cell_type_", 1:4)
+splitTestClusters(mn_scores, k = 2)
+
+}
 \seealso{
 \code{\link{plotHeatmapPretrained}}
 }

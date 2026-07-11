@@ -15,6 +15,7 @@ plotHeatmap(aurocs, cex = 1, margins = c(8, 8), ...)
 
 \item{...}{Additional graphical parameters that are passed on to
 gplots::heatmap.2 (allows customization of the heatmap).}
+}
 \value{
 A heatmap plot.
 }

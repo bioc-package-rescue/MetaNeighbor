@@ -23,6 +23,13 @@ tree cutting algorithm to obtain groups of similar clusters. Note that the
 cluster hierarchy corresponds exactly to the column dendrogram shown when
 using the plotHeatmapPretrained function.
 }
+\examples{
+mn_scores <- matrix(runif(12), 3, 4)
+rownames(mn_scores) <- paste0("test_study|cell_type_", 1:3)
+colnames(mn_scores) <- paste0("train_study|cell_type_", 1:4)
+splitTrainClusters(mn_scores, k = 2)
+
+}
 \seealso{
 \code{\link{plotHeatmapPretrained}}
 }

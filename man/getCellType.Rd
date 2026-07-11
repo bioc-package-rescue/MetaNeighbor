@@ -16,3 +16,7 @@ Character vector containing all cell type names.
 \description{
 Return cell type from a label in format 'study_id|cell_type'
 }
+\examples{
+getCellType("study_1|neuron")
+
+}

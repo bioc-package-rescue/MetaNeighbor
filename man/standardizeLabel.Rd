@@ -19,3 +19,7 @@ Character vector with replaced special characters.
 \description{
 Remove special characters ("|") from labels to avoid later conflicts
 }
+\examples{
+standardizeLabel("neuron|mature")
+
+}

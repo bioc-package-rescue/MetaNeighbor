@@ -18,3 +18,7 @@ Character vector containing cluster names in the format
 \description{
 Make cluster names in format 'study_id|cell_type'
 }
+\examples{
+makeClusterName("study_1", "neuron")
+
+}

@@ -22,3 +22,10 @@ neighboring clusters (if any).
 Note that the graph is directed, i.e. neighbors are retrieved
 by following arrows that start from the initial clusters.
 }
+\examples{
+best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+g <- makeClusterGraph(best_hits, low_threshold = 0.5)
+extendClusterSet(g, initial_set = "study1|neuron")
+
+}

@@ -49,3 +49,11 @@ the color reflects the average expression.
 Expression of genes is first average and scaled in each dataset
 independently. The final value is obtained by averaging across datasets.
 }
+\examples{
+data("mn_data")
+plotDotPlot(dat = mn_data,
+            experiment_labels = mn_data$study_id,
+            celltype_labels = mn_data$cell_type,
+            gene_set = rownames(mn_data)[1:5])
+
+}
