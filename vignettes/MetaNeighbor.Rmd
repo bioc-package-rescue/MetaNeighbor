@@ -475,7 +475,7 @@ gplots::heatmap.2(celltype_NV,
                   cexCol = 0.7)
 ```
 
-![MNUS_pancreas_2](./figures/MNUS_pancreas_2)
+![MNUS_pancreas_2](./figures/MNUS_pancreas_2.png)
 <figure align="center">
 <figcaption>
 </figcaption>
@@ -519,7 +519,7 @@ gplots::heatmap.2(celltype_NV,
                   cexCol = 0.7)
 ```
 
-![MNUS_pancreas_5](./figures/MNUS_pancreas_5)
+![MNUS_pancreas_5](./figures/MNUS_pancreas_5.png)
 <figure align="center">
 <figcaption>
 </figcaption>
@@ -542,7 +542,7 @@ AUROC_scores = MetaNeighbor(dat = small_pancreas,
                             fast_version = TRUE)
 ```
 
-![MN_pancreas](./figures/MN_pancreas)
+![MN_pancreas](./figures/MN_pancreas.png)
 <figure align="center">
 <figcaption>
 </figcaption>

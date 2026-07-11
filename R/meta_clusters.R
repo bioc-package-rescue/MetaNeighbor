@@ -112,6 +112,8 @@ scoreMetaClusters <- function(meta_clusters, best_hits,
 #' @param auroc_cols Vector containing RGB colors used to encode AUROC levels. 
 #' The length of auroc_cols must correspond to the length of auroc_breaks - 1.
 #' @param auroc_breaks Numeric vector used to bin AUROC values for color coding.
+#' @param outlier_label Element of meta-cluster list containing outlier
+#' clusters.
 #'
 #' @return A meta-clusters plot.
 #'
@@ -127,7 +129,8 @@ scoreMetaClusters <- function(meta_clusters, best_hits,
 plotMetaClusters <- function(
     meta_clusters, best_hits, reorder=FALSE, cex = 1, study_cols = NULL,
     auroc_breaks = c(0, 0.5, 0.7, 0.9, 0.95, 0.99, 1),
-    auroc_cols = grDevices::colorRampPalette(c("white", "blue"))(length(auroc_breaks)-1)
+    auroc_cols = grDevices::colorRampPalette(c("white", "blue"))(length(auroc_breaks)-1),
+    outlier_label = "outliers"
 ) {
   if (length(meta_clusters) == 0) { return(list()); }
 
@@ -139,8 +142,10 @@ plotMetaClusters <- function(
   }
     
   for (i in seq_along(meta_clusters)) {
+    if (names(meta_clusters)[i] == outlier_label) next
     c <- meta_clusters[[i]]
-    dat <- best_hits[c, c]
+    if (length(c) < 2) next
+    dat <- best_hits[c, c, drop = FALSE]
     comp_cols <- study_cols[getStudyId(rownames(dat))]
     comp_cell_types <- getCellType(rownames(dat))
     if (reorder) {
