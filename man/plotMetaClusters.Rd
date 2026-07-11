@@ -34,6 +34,8 @@ If NULL, a default color palette is used.}
 
 \item{auroc_cols}{Vector containing RGB colors used to encode AUROC levels. 
 The length of auroc_cols must correspond to the length of auroc_breaks - 1.}
+\value{
+A meta-clusters plot.
 }
 \description{
 Plot meta-cluster badges, each badge is a small AUROC heatmap restricted to

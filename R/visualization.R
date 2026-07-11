@@ -16,6 +16,7 @@
 #' plotHeatmap(celltype_NV)
 #'
 #' @seealso \code{\link{ggPlotHeatmap}}
+#' @return A heatmap plot.
 #' @export
 #'
 plotHeatmap <- function(aurocs, cex = 1, margins = c(8, 8), ...) {
@@ -110,6 +111,7 @@ orderCellTypes <- function(M, na_value = 0) {
 #' keep_row = getStudyId(rownames(celltype_NV)) != "GSE71585"
 #' plotHeatmapPretrained(celltype_NV[keep_row, keep_col])
 #'
+#' @return A heatmap plot.
 #' @export
 #'
 plotHeatmapPretrained <- function(aurocs, alpha_col = 1, alpha_row = 10,
@@ -161,6 +163,7 @@ order_rows_according_to_cols = function(M, alpha = 1) {
 #'                             bplot = FALSE)
 #' plotBPlot(AUROC_scores)
 #'
+#' @return A bean plot.
 #' @export
 #'
 plotBPlot <- function(nv_mat, hvg_score=NULL, cex=1) {
@@ -203,6 +206,7 @@ plotBPlot <- function(nv_mat, hvg_score=NULL, cex=1) {
 #' mclusters = extractMetaClusters(celltype_NV)
 #' plotUpset(mclusters)
 #'
+#' @return An UpSet plot.
 #' @export
 #'
 plotUpset = function(metaclusters, min_recurrence = 2,

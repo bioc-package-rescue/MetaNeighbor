@@ -14,6 +14,8 @@ that are replicable across at least min_recurrence datasets.}
 
 \item{outlier_name}{In metaclusters, name assigned to outliers (clusters that
 did not match with any other cluster)}
+\value{
+An UpSet plot.
 }
 \description{
 Plot Upset plot showing how replicability depends on input dataset.

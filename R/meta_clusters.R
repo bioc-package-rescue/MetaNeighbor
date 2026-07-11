@@ -102,6 +102,7 @@ scoreMetaClusters <- function(meta_clusters, best_hits,
 #' The length of auroc_cols must correspond to the length of auroc_breaks - 1.
 #' @param auroc_breaks Numeric vector used to bin AUROC values for color coding.
 #'
+#' @return A meta-clusters plot.
 #' @export
 plotMetaClusters <- function(
     meta_clusters, best_hits, reorder=FALSE, cex = 1, study_cols = NULL,

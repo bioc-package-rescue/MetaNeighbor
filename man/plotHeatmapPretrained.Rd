@@ -26,6 +26,8 @@ alpha_row gives more weight to extreme AUROC values (close to 1).}
 \item{cex}{Size factor for row and column labels.}
 
 \item{margins}{Size of margins (for row and column labels).}
+\value{
+A heatmap plot.
 }
 \description{
 Plots rectangular AUROC heatmap, clustering train cell types (columns)

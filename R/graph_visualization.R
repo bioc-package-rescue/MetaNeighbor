@@ -50,6 +50,7 @@ makeClusterGraph <- function(best_hits, low_threshold = 0, high_threshold = 1) {
 #' @param study_cols Named vector where values are RGB colors and names are
 #' unique study identifiers. If NULL, a default color palette is used.
 #'
+#' @return A cluster graph plot.
 #' @export
 plotClusterGraph <- function(graph, study_id=NULL, cell_type=NULL,
                              size_factor=1, label_cex = 0.2*size_factor,

@@ -1,7 +1,7 @@
 Package: MetaNeighbor
 Type: Package
 Title: Single cell replicability analysis
-Version: 1.33.0
+Version: 1.33.1
 Authors@R: c(person("Megan", "Crow", email = "mcrow@cshl.edu",role = c("aut", "cre")),
     person("Sara", "Ballouz", email = "sballouz@cshl.edu",role = c("ctb")),
     person("Manthan", "Shah", email = "shah@cshl.edu",role = c("ctb")),
@@ -36,7 +36,6 @@ Suggests:
     testthat (>= 1.0.2),
     UpSetR
 LazyData: true
-RoxygenNote: 7.1.1
 VignetteBuilder: knitr
-Maintainer: Stephan Fischer <fischer@cshl.edu>
 PackageStatus: Deprecated
+Config/roxygen2/version: 8.0.0

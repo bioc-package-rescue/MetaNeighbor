@@ -33,6 +33,8 @@ all nodes have medium size.}
 
 \item{study_cols}{Named vector where values are RGB colors and names are
 unique study identifiers. If NULL, a default color palette is used.}
+\value{
+A cluster graph plot.
 }
 \description{
 In this visualization, edges are colored in black when AUROC > 0.5 and
