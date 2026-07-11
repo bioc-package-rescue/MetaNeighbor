@@ -16,6 +16,12 @@
 #' 
 #' @seealso \code{\link{plotHeatmap}}
 #'
+#' @examples
+#' mn_scores <- matrix(runif(9), 3, 3)
+#' mn_scores <- (mn_scores + t(mn_scores)) / 2
+#' rownames(mn_scores) <- colnames(mn_scores) <- paste0("study_", 1:3, "|cell_type")
+#' splitClusters(mn_scores, k = 2)
+#'
 #' @export
 splitClusters <- function(mn_scores, k) {
     is_na <- apply(mn_scores, 2, function(x) { all(is.na(x)) })
@@ -44,6 +50,12 @@ splitClusters <- function(mn_scores, k) {
 #' 
 #' @seealso \code{\link{plotHeatmapPretrained}}
 #'
+#' @examples
+#' mn_scores <- matrix(runif(12), 3, 4)
+#' rownames(mn_scores) <- paste0("test_study|cell_type_", 1:3)
+#' colnames(mn_scores) <- paste0("train_study|cell_type_", 1:4)
+#' splitTrainClusters(mn_scores, k = 2)
+#'
 #' @export
 splitTrainClusters <- function(mn_scores, k) {
     row_is_na <- apply(mn_scores, 1, function(x) { all(is.na(x)) })
@@ -71,6 +83,12 @@ splitTrainClusters <- function(mn_scores, k) {
 #' containg cluster labels.
 #' 
 #' @seealso \code{\link{plotHeatmapPretrained}}
+#'
+#' @examples
+#' mn_scores <- matrix(runif(12), 3, 4)
+#' rownames(mn_scores) <- paste0("test_study|cell_type_", 1:3)
+#' colnames(mn_scores) <- paste0("train_study|cell_type_", 1:4)
+#' splitTestClusters(mn_scores, k = 2)
 #'
 #' @export
 splitTestClusters <- function(mn_scores, k) {

@@ -17,3 +17,9 @@ A hierarchical clustering object as returned by stats::hclust.
 \description{
 Order cell types based on AUROC similarity matrix.
 }
+\examples{
+M <- matrix(runif(9), 3, 3)
+rownames(M) <- colnames(M) <- paste0("study_", 1:3, "|cell_type")
+orderCellTypes(M)
+
+}

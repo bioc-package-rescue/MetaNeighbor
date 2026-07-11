@@ -19,6 +19,13 @@ A ggplot object.
 This function is a ggplot alternative to plotHeatmap (without the cell type
 dendrogram).
 }
+\examples{
+aurocs <- matrix(runif(9), 3, 3)
+aurocs <- (aurocs + t(aurocs)) / 2
+rownames(aurocs) <- colnames(aurocs) <- paste0("study_", 1:3, "|cell_type")
+ggPlotHeatmap(aurocs)
+
+}
 \seealso{
 \code{\link{plotHeatmap}}
 }

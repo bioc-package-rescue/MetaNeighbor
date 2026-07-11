@@ -24,3 +24,9 @@ AUROC similarities.
 This representation is a useful alternative for heatmaps for large datasets
 and sparse AUROC matrices (MetaNeighborUS with one_vs_best = TRUE)
 }
+\examples{
+best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+makeClusterGraph(best_hits, low_threshold = 0.5)
+
+}

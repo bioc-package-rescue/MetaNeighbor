@@ -23,3 +23,11 @@ mapping each cell to its original dataset (names in "sce_list").
 \description{
 Merge multiple SingleCellExperiment objects.
 }
+\examples{
+library(SingleCellExperiment)
+sce1 <- SingleCellExperiment(assays = list(counts = matrix(rnorm(100), 10, 10)))
+sce2 <- SingleCellExperiment(assays = list(counts = matrix(rnorm(100), 10, 10)))
+rownames(sce1) <- rownames(sce2) <- paste0("gene_", 1:10)
+mergeSCE(list(study_1 = sce1, study_2 = sce2))
+
+}

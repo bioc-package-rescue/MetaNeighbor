@@ -17,6 +17,11 @@
 #' of the list is called "outliers" and contains all clusters that had no match
 #' in any other dataset.
 #'
+#' @examples
+#' best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+#' rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+#' extractMetaClusters(best_hits, threshold = 0.5)
+#'
 #' @export
 extractMetaClusters <- function(best_hits, threshold = 0) {
   comp <- igraph::components(make_graph(best_hits, threshold))
@@ -38,10 +43,12 @@ extractMetaClusters <- function(best_hits, threshold = 0) {
 # top hits.
 make_graph <- function(best_hits, threshold = 0) {
   adj <- 0*best_hits
+  adj[is.na(adj)] <- 0
   # keep hits above threshold
-  adj[best_hits > threshold] <- 1
+  adj[!is.na(best_hits) & best_hits > threshold] <- 1
   # keep only reciprocal hits
   adj <- adj * t(adj)
+  adj[is.na(adj)] <- 0
   igraph::graph_from_adjacency_matrix(adj)
 }
 
@@ -57,6 +64,12 @@ make_graph <- function(best_hits, threshold = 0) {
 #' "n_studies" is the number of studies spanned by the meta-cluster,
 #' "score" is the average similarity between meta-cluster members
 #' (average AUROC, NAs are treated as 0).
+#'
+#' @examples
+#' best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+#' rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+#' mcs <- extractMetaClusters(best_hits, threshold = 0.5)
+#' scoreMetaClusters(mcs, best_hits)
 #'
 #' @export
 scoreMetaClusters <- function(meta_clusters, best_hits,
@@ -99,6 +112,16 @@ scoreMetaClusters <- function(meta_clusters, best_hits,
 #' @param auroc_cols Vector containing RGB colors used to encode AUROC levels. 
 #' The length of auroc_cols must correspond to the length of auroc_breaks - 1.
 #' @param auroc_breaks Numeric vector used to bin AUROC values for color coding.
+#'
+#' @return A meta-clusters plot.
+#'
+#' @examples
+#' \donttest{
+#' best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+#' rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+#' mcs <- extractMetaClusters(best_hits, threshold = 0.5)
+#' plotMetaClusters(mcs, best_hits)
+#' }
 #'
 #' @export
 plotMetaClusters <- function(

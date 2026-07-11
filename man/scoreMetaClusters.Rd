@@ -24,3 +24,10 @@ A data.frame. Column "meta_cluster" contains meta-cluster names,
 \description{
 Summarize meta-cluster information in a table.
 }
+\examples{
+best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+mcs <- extractMetaClusters(best_hits, threshold = 0.5)
+scoreMetaClusters(mcs, best_hits)
+
+}

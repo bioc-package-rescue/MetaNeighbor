@@ -22,6 +22,13 @@ tree cutting algorithm to obtain groups of similar clusters. Note that the
 cluster hierarchy corresponds exactly to the dendrogram shown when using
 the plotHeatmap function.
 }
+\examples{
+mn_scores <- matrix(runif(9), 3, 3)
+mn_scores <- (mn_scores + t(mn_scores)) / 2
+rownames(mn_scores) <- colnames(mn_scores) <- paste0("study_", 1:3, "|cell_type")
+splitClusters(mn_scores, k = 2)
+
+}
 \seealso{
 \code{\link{plotHeatmap}}
 }

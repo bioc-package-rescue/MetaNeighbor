@@ -35,7 +35,19 @@ If NULL, a default color palette is used.}
 \item{auroc_cols}{Vector containing RGB colors used to encode AUROC levels. 
 The length of auroc_cols must correspond to the length of auroc_breaks - 1.}
 }
+\value{
+A meta-clusters plot.
+}
 \description{
 Plot meta-cluster badges, each badge is a small AUROC heatmap restricted to
 a specific meta-cluster.
+}
+\examples{
+\donttest{
+best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+mcs <- extractMetaClusters(best_hits, threshold = 0.5)
+plotMetaClusters(mcs, best_hits)
+}
+
 }

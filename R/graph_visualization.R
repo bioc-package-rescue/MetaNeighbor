@@ -15,11 +15,18 @@
 #' @return A graph in igraph format, where nodes are clusters and edges are
 #' AUROC similarities.
 #'
+#' @examples
+#' best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+#' rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+#' makeClusterGraph(best_hits, low_threshold = 0.5)
+#'
 #' @export
 makeClusterGraph <- function(best_hits, low_threshold = 0, high_threshold = 1) {
     filtered_hits <- best_hits
     filtered_hits[is.na(filtered_hits)] <- 0
-    filtered_hits[best_hits>high_threshold | best_hits < low_threshold] <- 0
+    is_outside <- !is.na(best_hits) & (best_hits > high_threshold | best_hits < low_threshold)
+    filtered_hits[is_outside] <- 0
+    filtered_hits[is.na(filtered_hits)] <- 0
     result <- igraph::graph_from_adjacency_matrix(t(filtered_hits), weighted = TRUE)
     result <- igraph::simplify(result, remove.loops = TRUE)
     return(result)
@@ -47,6 +54,16 @@ makeClusterGraph <- function(best_hits, low_threshold = 0, high_threshold = 1) {
 #' @param legend_cex Numeric value controling the size of the legend.
 #' @param study_cols Named vector where values are RGB colors and names are
 #' unique study identifiers. If NULL, a default color palette is used.
+#'
+#' @return A cluster graph plot.
+#'
+#' @examples
+#' \donttest{
+#' best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+#' rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+#' g <- makeClusterGraph(best_hits, low_threshold = 0.5)
+#' plotClusterGraph(g)
+#' }
 #'
 #' @export
 plotClusterGraph <- function(graph, study_id=NULL, cell_type=NULL,
@@ -126,6 +143,12 @@ make_vertex_colors <- function(graph) {
 #' @return Character vector including initial cluster set and all
 #' neighboring clusters (if any).
 #'
+#' @examples
+#' best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+#' rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+#' g <- makeClusterGraph(best_hits, low_threshold = 0.5)
+#' extendClusterSet(g, initial_set = "study1|neuron")
+#'
 #' @export
 extendClusterSet <- function(graph, initial_set, max_neighbor_distance=2) {
     A <- as.matrix(igraph::as_adj(graph))
@@ -148,6 +171,12 @@ extendClusterSet <- function(graph, initial_set, max_neighbor_distance=2) {
 #' to clusters of interests.
 #'
 #' @seealso \code{\link{extendClusterSet}}
+#'
+#' @examples
+#' best_hits <- matrix(c(1, 0.9, 0.2, 0.9, 1, 0.1, 0.2, 0.1, 1), 3, 3)
+#' rownames(best_hits) <- colnames(best_hits) <- c("study1|neuron", "study2|neuron", "study1|glia")
+#' g <- makeClusterGraph(best_hits, low_threshold = 0.5)
+#' subsetClusterGraph(g, vertices = c("study1|neuron", "study2|neuron"))
 #'
 #' @export
 subsetClusterGraph <- function(graph, vertices) {

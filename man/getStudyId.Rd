@@ -16,3 +16,7 @@ Character vector containing all study ids.
 \description{
 Return study ID from a label in format 'study_id|cell_type'
 }
+\examples{
+getStudyId("study_1|neuron")
+
+}

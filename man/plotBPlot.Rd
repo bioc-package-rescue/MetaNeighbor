@@ -16,6 +16,9 @@ If specified, the HVG score is  highlighted in red.}
 
 \item{cex}{Size factor for row and column labels.}
 }
+\value{
+A bean plot.
+}
 \description{
 Plot Bean Plot, showing how replicability of cell types depends on gene sets.
 }
