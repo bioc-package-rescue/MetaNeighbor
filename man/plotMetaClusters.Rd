@@ -13,7 +13,8 @@ plotMetaClusters(
   study_cols = NULL,
   auroc_breaks = c(0, 0.5, 0.7, 0.9, 0.95, 0.99, 1),
   auroc_cols = (grDevices::colorRampPalette(c("white", "blue")))(length(auroc_breaks) -
-    1)
+    1),
+  outlier_label = "outliers"
 )
 }
 \arguments{
@@ -34,6 +35,9 @@ If NULL, a default color palette is used.}
 
 \item{auroc_cols}{Vector containing RGB colors used to encode AUROC levels. 
 The length of auroc_cols must correspond to the length of auroc_breaks - 1.}
+
+\item{outlier_label}{Element of meta-cluster list containing outlier
+clusters.}
 }
 \value{
 A meta-clusters plot.
